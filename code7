@@ -1,0 +1,50 @@
+import numpy as np
+
+np.random.seed(42)
+
+A = np.array([[3, 1, 2],
+,
+              [2, 1, 5]], dtype=float)
+b = np.array([11, 10, 19], dtype=float)
+
+x = np.linalg.solve(A, b)
+eigenvalues, eigenvectors = np.linalg.eig(A)
+determinant = np.linalg.det(A)
+inverse_A = np.linalg.inv(A)
+rank = np.linalg.matrix_rank(A)
+trace = np.trace(A)
+norm_A = np.linalg.norm(A)
+U, S, Vt = np.linalg.svd(A)
+Q, R = np.linalg.qr(A)
+reconstruction = A @ x
+identity_check = A @ inverse_A
+svd_reconstructed = U @ np.diag(S) @ Vt
+
+large_matrix = np.random.randn(1000, 1000)
+cov_matrix = np.cov(large_matrix, rowvar=False)
+mean_vector = np.mean(large_matrix, axis=0)
+std_vector = np.std(large_matrix, axis=0)
+normalized_data = (large_matrix - mean_vector) / std_vector
+
+num_samples = 100000
+points = np.random.uniform(-1, 1, size=(num_samples, 2))
+distances = np.sqrt(np.sum(points**2, axis=1))
+inside_circle = distances <= 1.0
+pi_estimate = 4.0 * np.mean(inside_circle)
+
+grid_x, grid_y = np.meshgrid(np.linspace(-2, 2, 50), np.linspace(-2, 2, 50))
+gaussian_2d = np.exp(-(grid_x**2 + grid_y**2))
+clipped_grid = np.clip(gaussian_2d, 0.1, 0.9)
+threshold_mask = np.where(gaussian_2d > 0.5, 1, 0)
+
+print("Solution x:", np.round(x, 3))
+print("Verification (A @ x):", np.round(reconstruction, 3))
+print("Determinant:", np.round(determinant, 3))
+print("Rank:", rank, "| Trace:", trace, "| Frobenius Norm:", np.round(norm_A, 3))
+print("Eigenvalues:", np.round(eigenvalues, 3))
+print("Singular Values:", np.round(S, 3))
+print("Identity Check Diagonal:", np.round(np.diag(identity_check), 3))
+print("SVD Reconstruction Max Error:", np.max(np.abs(A - svd_reconstructed)))
+print("Normalized Data Mean (first 3):", np.round(np.mean(normalized_data, axis=0)[:3], 5))
+print("Monte Carlo Pi Estimate:", np.round(pi_estimate, 5))
+print("2D Gaussian Active Cells (>0.5):", np.sum(threshold_mask))
